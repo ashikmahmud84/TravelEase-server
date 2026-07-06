@@ -45,7 +45,24 @@ async function startServer() {
     // VEHICLES API
     // ==========================
 
+
+
+    // Get Latest 6 Vehicles
+
+app.get("/latest-vehicles", async (req, res) => {
+  const result = await vehiclesCollection
+    .find()
+    .sort({ createdAt: -1 })
+    .limit(6)
+    .toArray();
+
+  res.send(result);
+});
+
     // Get All Vehicles
+
+
+
     app.get("/vehicles", async (req, res) => {
       const result = await vehiclesCollection.find().toArray();
       res.send(result);
@@ -99,6 +116,7 @@ async function startServer() {
 
       res.send(result);
     });
+    
 
     // Delete Vehicle
     app.delete("/vehicles/:id", async (req, res) => {
